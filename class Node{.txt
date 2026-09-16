@@ -1,0 +1,71 @@
+class Node{
+    Node next;
+    int data;
+    Node(int d){
+        this.data=d;
+    }
+}
+class Main{
+    static boolean cycle(Node a ){
+        Node s =a;
+        Node f=a;
+        while(f!= null && f.next!= null){
+            s=s.next;
+            f=f.next.next;
+            if(s==f){
+                return true;
+                
+            }
+        }
+        return false;
+    }
+static Node reverse(Node a){
+    Node p= null;
+    Node c = a;
+    while(c!=null){
+        Node y=c.next;
+        c.next=p;
+        p=c;
+        c=y;
+    }
+    return p;
+}
+static Node merge(Node a , Node b){
+    Node c= new Node(0);
+    Node t= c;
+    while(a!=null && b!=null){
+        if(a.data<b.data){
+            t.next =a;
+            a=a.next;
+            
+        }else{
+            t.next=b;
+            b=b.next;
+            
+        }
+    t=t.next;
+    }
+        if(a!=null){
+             t.next=a;
+        }
+        if(b!=null){
+             t.next=b;
+        }
+    return c.next;
+}
+static void main(Node a){
+    while(a!=null){
+        System.out.print(a.data+" ");
+        a=a.next;
+    }
+}
+public static void main(String[] args){
+        Node a=new Node(10);
+        a.next=new Node(25);
+        Node b = new Node(15);
+        b.next=new Node(40);
+        Node y =merge(a,b);
+        print(y);
+    }
+}
+   

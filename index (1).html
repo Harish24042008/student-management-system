@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>Student Management System</h1>
+  </header>
+
+  <main class="container">
+
+    <section class="toolbar">
+      <input type="text" id="searchInput" placeholder="Search by first or last name...">
+      <button id="searchBtn" class="btn btn-secondary">Search</button>
+      <button id="clearSearchBtn" class="btn btn-secondary">Clear</button>
+      <button id="addBtn" class="btn btn-primary">+ Add Student</button>
+    </section>
+
+    <div id="alertBox" class="alert hidden"></div>
+
+    <section class="table-wrapper">
+      <table id="studentTable">
+        <thead>
+          <tr>
+            <th>Roll No.</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Year</th>
+            <th>Phone</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="studentTableBody">
+          <!-- Rows injected by app.js -->
+        </tbody>
+      </table>
+      <p id="emptyState" class="empty-state hidden">No students found. Click "Add Student" to create one.</p>
+    </section>
+
+  </main>
+
+  <!-- Add / Edit Modal -->
+  <div id="studentModal" class="modal-overlay hidden">
+    <div class="modal">
+      <h2 id="modalTitle">Add Student</h2>
+      <form id="studentForm" novalidate>
+        <input type="hidden" id="studentId">
+
+        <div class="form-row">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" required maxlength="50">
+          <span class="field-error" id="err-firstName"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" required maxlength="50">
+          <span class="field-error" id="err-lastName"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input type="email" id="email" required>
+          <span class="field-error" id="err-email"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="rollNumber">Roll Number</label>
+          <input type="text" id="rollNumber" required maxlength="20">
+          <span class="field-error" id="err-rollNumber"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="department">Department</label>
+          <input type="text" id="department" required maxlength="100">
+          <span class="field-error" id="err-department"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="yearOfStudy">Year of Study</label>
+          <input type="number" id="yearOfStudy" min="1" max="5" required>
+          <span class="field-error" id="err-yearOfStudy"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="phone">Phone (optional)</label>
+          <input type="text" id="phone" maxlength="10" placeholder="10 digit number">
+          <span class="field-error" id="err-phone"></span>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete confirmation -->
+  <div id="confirmModal" class="modal-overlay hidden">
+    <div class="modal modal-small">
+      <h2>Delete Student</h2>
+      <p id="confirmText">Are you sure you want to delete this record?</p>
+      <div class="modal-actions">
+        <button type="button" id="confirmCancelBtn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

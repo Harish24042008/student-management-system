@@ -1,0 +1,97 @@
+{
+  "info": {
+    "name": "Student Management System API",
+    "description": "CRUD API tests for the Student Management System (Spring Boot backend).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/students" },
+    { "key": "studentId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Create Student (valid)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Asha\",\n  \"lastName\": \"Rao\",\n  \"email\": \"asha.rao@example.com\",\n  \"rollNumber\": \"ECE001\",\n  \"department\": \"ECE\",\n  \"yearOfStudy\": 2,\n  \"phone\": \"9876543210\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Create Student (missing fields -> 400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"\",\n  \"email\": \"not-an-email\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Create Student (duplicate email -> 409)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Duplicate\",\n  \"lastName\": \"Test\",\n  \"email\": \"asha.rao@example.com\",\n  \"rollNumber\": \"ECE099\",\n  \"department\": \"ECE\",\n  \"yearOfStudy\": 1,\n  \"phone\": \"9000000000\"\n}"
+        }
+      }
+    },
+    {
+      "name": "4. Get All Students",
+      "request": { "method": "GET", "url": "{{baseUrl}}" }
+    },
+    {
+      "name": "5. Search Students by name",
+      "request": { "method": "GET", "url": "{{baseUrl}}?search=Asha" }
+    },
+    {
+      "name": "6. Get Student By Id (valid)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/1" }
+    },
+    {
+      "name": "7. Get Student By Id (invalid -> 404)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/9999" }
+    },
+    {
+      "name": "8. Update Student (valid)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Asha\",\n  \"lastName\": \"Rao\",\n  \"email\": \"asha.rao@example.com\",\n  \"rollNumber\": \"ECE001\",\n  \"department\": \"EEE\",\n  \"yearOfStudy\": 3,\n  \"phone\": \"9876543210\"\n}"
+        }
+      }
+    },
+    {
+      "name": "9. Update Student (invalid id -> 404)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/9999",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Ghost\",\n  \"lastName\": \"Student\",\n  \"email\": \"ghost@example.com\",\n  \"rollNumber\": \"ECE999\",\n  \"department\": \"ECE\",\n  \"yearOfStudy\": 1,\n  \"phone\": \"9111111111\"\n}"
+        }
+      }
+    },
+    {
+      "name": "10. Delete Student (valid)",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/1" }
+    },
+    {
+      "name": "11. Delete Student (invalid id -> 404)",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/9999" }
+    }
+  ]
+}
